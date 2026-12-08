@@ -1,4 +1,4 @@
-"""Build the public CV from the approved December 7, 2026 review.
+"""Build the public CV from the approved December 8, 2026 review.
 
 Layout reference: https://sites.google.com/view/chaewon-kim/vitae
 Keep Education and Research Interests first, dates right-aligned, and project
@@ -85,7 +85,7 @@ SKILLS = [
     ('Machine Learning', 'XGBoost, feature construction, model evaluation'),
     ('Data', 'Satellite imagery and remote-sensing data, geospatial data, administrative and '
      'historical records, broadband performance data, crop reference datasets'),
-    ('Languages', 'Korean (Native), English (Fluent)'),
+    ('Languages', 'Korean (Native) | English (Fluent)'),
 ]
 
 
@@ -111,22 +111,23 @@ sections = [
     ('Education', [
         [
             dated_row(Dated('Sogang University', 'Seoul, Korea'), LOCATION_STYLE),
-            dated_row(Dated('M.A. in Economics (expected graduation: 2027)', 'Mar 2025 - Present', "meta")),
+            dated_row(Dated('M.A. in Economics (expected graduation: 2027)', 'Mar 2025 – Present', "meta")),
             Paragraph('Advisor: Hyunjoo Yang', STYLES['detail']),
-            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b>, Participating Graduate Student</link>', 'Sep 2026 - Feb 2027', 'detail')),
+            Paragraph('Graduate Coursework: Microeconomics | Macroeconomics | Econometrics | Development Economics', STYLES['detail']),
+            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b> | Participating Graduate Student</link>', 'Sep 2026 – Feb 2027', 'detail')),
         ],
         [
             dated_row(Dated('Hankuk University of Foreign Studies', 'Yongin, Korea'), LOCATION_STYLE),
-            dated_row(Dated('B.A. in South African Languages and Cultures', 'Mar 2017 - Feb 2021', "meta")),
+            dated_row(Dated('B.A. in South African Languages and Cultures', 'Mar 2017 – Feb 2021', "meta")),
             Paragraph('Minor in Political Science and Diplomacy', STYLES['detail']),
         ],
         [
             dated_row(Dated('Jangan College', 'Hwaseong, Korea'), LOCATION_STYLE),
-            dated_row(Dated('Associate Degree in Tourism Management', 'Feb 2012 - Feb 2015', 'meta')),
+            dated_row(Dated('Associate Degree in Tourism Management', 'Feb 2012 – Feb 2015', 'meta')),
         ],
         [
             dated_row(Dated('University of Botswana', 'Gaborone, Botswana'), LOCATION_STYLE),
-            dated_row(Dated('Exchange Student', 'Jan - May 2018', "meta")),
+            dated_row(Dated('Exchange Student', 'Jan–May 2018', "meta")),
         ],
     ]),
     ('Research Interests', [
@@ -136,16 +137,16 @@ sections = [
     ]),
     ('Working Papers', [
         [
-            dated_row(Dated('Mobile Broadband Upgrading and Spatial Inequality in South Africa', 'Oct 2026', 'title')),
+            dated_row(Dated('Mobile Broadband Upgrading and Spatial Inequality in South Africa', '', 'title')),
             Paragraph('Advisor: Hyunjoo Yang', STYLES['meta']),
-            Paragraph("Compares municipal broadband upgrading by initial quality, baseline poverty, and regulatory priority using quarterly Ookla data from South Africa's 2021-2024 spectrum transition.", BULLET_STYLE, bulletText='\u2022'),
+            Paragraph("Compares municipal broadband upgrading by initial quality, baseline poverty, and regulatory priority using quarterly Ookla data from South Africa's 2021–2024 spectrum transition.", BULLET_STYLE, bulletText='\u2022'),
             Paragraph('Reduced low-speed disadvantage can coexist with widening absolute speed gaps.', BULLET_STYLE, bulletText='\u2022'),
         ],
     ]),
     ('Research Experience', [
         [
-            dated_row(Dated('<b>Research Assistant to Hyunjoo Yang</b>, <i>Sogang University</i>', 'Seoul, Korea', 'body'), LOCATION_STYLE, 72),
-            dated_row(Dated('Sogang Spatial Economics &amp; AI Lab', 'Apr 2026 - Present', 'meta')),
+            dated_row(Dated('<b>Research Assistant to Hyunjoo Yang</b> | <i>Sogang University</i>', 'Seoul, Korea', 'body'), LOCATION_STYLE, 72),
+            dated_row(Dated('Sogang Spatial Economics &amp; AI Lab', 'Apr 2026 – Present', 'meta')),
             Paragraph('Satellite-Based Crop Mapping and Area Prediction', PROJECT_BULLET_STYLE, bulletText='\u2022'),
             Paragraph('- Prepared maize and rice reference data, geospatial panels, and rice sampling frames.', STYLES['contribution']),
             Paragraph('- Built features and evaluated XGBoost models for rice-area prediction in an Indonesian pilot.', STYLES['contribution']),
@@ -154,18 +155,18 @@ sections = [
             Paragraph('- Evaluated measurement models and checked sensor coverage and sample sensitivity.', STYLES['contribution']),
         ],
         [
-            dated_row(Dated('<b>Research Assistant to BooKang Seol</b>, <i>London School of Economics (LSE)</i>', 'Remote', 'body'), LOCATION_STYLE, 48),
-            dated_row(Dated('LSE Department of International Development', 'Nov 2025 - Present', 'meta')),
-            Paragraph('Project MIRACLE: Subnational Economic Data for South Korea, 1960-1989', PROJECT_BULLET_STYLE, bulletText='\u2022'),
+            dated_row(Dated('<b>Research Assistant to BooKang Seol</b> | <i>London School of Economics (LSE)</i>', 'Remote', 'body'), LOCATION_STYLE, 48),
+            dated_row(Dated('LSE Department of International Development', 'Nov 2025 – Present', 'meta')),
+            Paragraph('Project MIRACLE: Subnational Economic Data for South Korea, 1960–1989', PROJECT_BULLET_STYLE, bulletText='\u2022'),
             Paragraph('- Project Leads: BooKang Seol, Changkeun Lee, Hyunjoo Yang', STYLES['contribution']),
             Paragraph('- Organised historical municipal statistical yearbooks and administrative-area records.', STYLES['contribution']),
             Paragraph('- Digitised and checked population, administrative-area, and rice-production tables against the original records.', STYLES['contribution']),
         ],
     ]),
-    ('Seminars & Conferences', [
+    ('Conference Presentations', [
         [
             dated_row(Dated('2026 Korean Economic Review (KER) International Conference', 'Jeju, Korea', 'title'), LOCATION_STYLE, 72),
-            dated_row(Dated('Halla Convention Center', 'Jun 22-23, 2026', 'meta')),
+            dated_row(Dated('Halla Convention Center', 'Jun 22–23, 2026', 'meta')),
             Paragraph('<i>The Economic Impact of Submarine Cable Arrival on Local Economic Activity: Evidence from South Africa</i>', BULLET_STYLE, bulletText='\u2022'),
             Paragraph('Presenter: Yoorim Son | Co-author: Hyunjoo Yang', BULLET_STYLE, bulletText='\u2022'),
         ],

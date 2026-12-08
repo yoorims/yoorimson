@@ -1,22 +1,22 @@
 const fallbackData = {
-  profile: {
+  "profile": {
     "name": "Yoorim Son",
     "initials": "YS",
     "photo": "./assets/profile.png",
     "role": "M.A. Student in Economics",
     "tagline": "Development Economics and Digital Infrastructure",
-    "bio": "I am an M.A. student in Economics at Sogang University, advised by Professor Hyunjoo Yang. My research interests lie in development economics and applied microeconomics, with a focus on digital infrastructure, local economic development, spatial inequality, and economic measurement using geospatial and satellite data. My current research, with Hyunjoo Yang, examines how mobile broadband upgrading during South Africa's 2021–2024 spectrum transition differs across municipalities by initial service quality, baseline poverty, and regulatory priority status. Using quarterly Ookla measurements, we track low-speed service, average performance, and high-speed expansion to distinguish local improvements from changes in gaps across places. I work as a Research Assistant to Hyunjoo Yang at the Sogang Spatial Economics & AI Lab and to BooKang Seol (LSE) on MIRACLE.",
+    "bio": "I am an M.A. student in Economics at Sogang University, advised by Professor Hyunjoo Yang. My research interests lie in development economics and applied microeconomics, with a focus on digital infrastructure, local economic development, spatial inequality, and economic measurement using geospatial and satellite data. My current research, supervised by Hyunjoo Yang, compares municipal broadband upgrading by initial quality, baseline poverty, and regulatory priority using quarterly Ookla data from South Africa's 2021–2024 spectrum transition. Reduced low-speed disadvantage can coexist with widening absolute speed gaps. I work as a Research Assistant to Hyunjoo Yang at the Sogang Spatial Economics & AI Lab and to BooKang Seol at the London School of Economics (LSE) on MIRACLE , contributing to research using satellite imagery, geospatial data, and historical records.",
     "affiliation": "M.A. in Economics, Sogang University",
     "location": "Seoul, Korea",
     "email": "yoorim0917@gmail.com",
     "scholar": "https://scholar.google.com/"
   },
-  projects: [
+  "projects": [
     {
-      "title": "Sogang Spatial Economics & AI Lab",
-      "state": "Research Assistant to Hyunjoo Yang",
-      "period": "Apr 2026–Present · Sogang University",
-      "summary": "Led by Hyunjoo Yang, the lab brings together geospatial data, economics, and machine learning. My work focuses on agricultural prediction: constructing maize and rice ground-truth datasets, completing rice sampling, and building XGBoost features to predict cultivated area across Asian countries.",
+      "title": "Satellite-Based Crop Mapping and Area Prediction",
+      "state": "Research Assistant to Hyunjoo Yang | Sogang University",
+      "period": "Sogang Spatial Economics & AI Lab | Apr 2026–Present",
+      "summary": "Prepared maize and rice reference data, geospatial panels, and rice sampling frames. Built features and evaluated XGBoost models for rice-area prediction in an Indonesian pilot.",
       "url": "https://hy263.github.io/projects/",
       "linkLabel": "Lab website",
       "tags": [
@@ -26,49 +26,44 @@ const fallbackData = {
       ]
     },
     {
-      "title": "MIRACLE — Subnational Economic Data for South Korea, 1960–1989",
-      "state": "Research Assistant to BooKang Seol (LSE)",
-      "period": "Nov 2025–Present",
-      "summary": "MIRACLE is building a consistent township-year economic panel from municipal statistical yearbooks and other archival records. I completed administrative-region data collection and now work on OCR-based extraction and processing of historical statistical records.",
-      "url": "https://miracle.bookangseol.com/",
-      "linkLabel": "Project website",
-      "tags": [
-        "historical data",
-        "OCR",
-        "geographic harmonization"
-      ]
-    },
-    {
-      "title": "Satellite-Based Measurement of North Korean Economic Activity",
-      "state": "Research Assistant to Hyunjoo Yang",
-      "period": "Bank of Korea",
-      "summary": "Uses daytime satellite imagery, atmospheric gas data, and AI to measure North Korean industrial production and economic activity. I contribute as a Research Assistant to Hyunjoo Yang.",
+      "title": "North Korean Industrial Production and Economic Activity",
+      "state": "Research Assistant to Hyunjoo Yang | Sogang University",
+      "period": "Bank of Korea collaboration",
+      "summary": "Built pilot geospatial panels and satellite-based indicators for a Bank of Korea collaboration on North Korean manufacturing activity. Evaluated measurement models and checked sensor coverage and sample sensitivity.",
       "tags": [
         "economic measurement",
         "satellite data"
       ]
+    },
+    {
+      "title": "Project MIRACLE: Subnational Economic Data for South Korea, 1960–1989",
+      "state": "Research Assistant to BooKang Seol | London School of Economics (LSE)",
+      "period": "LSE Department of International Development | Nov 2025–Present",
+      "summary": "Organised historical municipal statistical yearbooks and administrative-area records. Digitised and checked population, administrative-area, and rice-production tables against the original records.",
+      "url": "https://miracle.bookangseol.com/",
+      "linkLabel": "Project website",
+      "tags": [
+        "historical records",
+        "data validation"
+      ]
     }
   ],
-  research: [
+  "research": [
     {
-      title: "Digital Infrastructure and Development",
-      summary:
-        "I am interested in how improvements in digital connectivity and other forms of infrastructure shape local economic development, particularly when the benefits of new infrastructure are distributed unevenly across space."
+      "title": "Digital Infrastructure and Development",
+      "summary": "I am interested in how improvements in digital connectivity and other forms of infrastructure shape local economic development, particularly when the benefits of new infrastructure are distributed unevenly across space."
     },
     {
-      title: "Spatial Development and Inequality",
-      summary:
-        "I study spatial differences in access to infrastructure and economic opportunities, and how these differences contribute to uneven patterns of local and regional development."
+      "title": "Spatial Development and Inequality",
+      "summary": "I study spatial differences in access to infrastructure and economic opportunities, and how these differences contribute to uneven patterns of local and regional development."
     },
     {
-      title: "Remote Sensing and Economic Measurement",
-      summary:
-        "I am interested in combining conventional economic data with satellite imagery, geospatial information, and other nontraditional data sources to measure economic activity where standard administrative or survey data are limited."
+      "title": "Remote Sensing and Economic Measurement",
+      "summary": "I am interested in combining conventional economic data with satellite imagery, geospatial information, and other nontraditional data sources to measure economic activity where standard administrative or survey data are limited."
     },
     {
-      title: "African Development",
-      summary:
-        "My regional interests center on African economies, with particular attention to infrastructure, technological change, local development, and spatial inequality."
+      "title": "African Development",
+      "summary": "My regional interests center on African economies, with particular attention to infrastructure, technological change, local development, and spatial inequality."
     }
   ]
 };

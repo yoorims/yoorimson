@@ -1,9 +1,9 @@
 [
   {
-    "title": "Sogang Spatial Economics & AI Lab",
-    "state": "Research Assistant to Hyunjoo Yang",
-    "period": "Apr 2026–Present · Sogang University",
-    "summary": "Led by Hyunjoo Yang, the lab brings together geospatial data, economics, and machine learning. My work focuses on agricultural prediction: constructing maize and rice ground-truth datasets, completing rice sampling, and building XGBoost features to predict cultivated area across Asian countries.",
+    "title": "Satellite-Based Crop Mapping and Area Prediction",
+    "state": "Research Assistant to Hyunjoo Yang | Sogang University",
+    "period": "Sogang Spatial Economics & AI Lab | Apr 2026–Present",
+    "summary": "Prepared maize and rice reference data, geospatial panels, and rice sampling frames. Built features and evaluated XGBoost models for rice-area prediction in an Indonesian pilot.",
     "url": "https://hy263.github.io/projects/",
     "linkLabel": "Lab website",
     "tags": [
@@ -13,26 +13,25 @@
     ]
   },
   {
-    "title": "MIRACLE — Subnational Economic Data for South Korea, 1960–1989",
-    "state": "Research Assistant to BooKang Seol (LSE)",
-    "period": "Nov 2025–Present",
-    "summary": "MIRACLE is building a consistent township-year economic panel from municipal statistical yearbooks and other archival records. I completed administrative-region data collection and now work on OCR-based extraction and processing of historical statistical records.",
-    "url": "https://miracle.bookangseol.com/",
-    "linkLabel": "Project website",
-    "tags": [
-      "historical data",
-      "OCR",
-      "geographic harmonization"
-    ]
-  },
-  {
-    "title": "Satellite-Based Measurement of North Korean Economic Activity",
-    "state": "Research Assistant to Hyunjoo Yang",
-    "period": "Bank of Korea",
-    "summary": "Uses daytime satellite imagery, atmospheric gas data, and AI to measure North Korean industrial production and economic activity. I contribute as a Research Assistant to Hyunjoo Yang.",
+    "title": "North Korean Industrial Production and Economic Activity",
+    "state": "Research Assistant to Hyunjoo Yang | Sogang University",
+    "period": "Bank of Korea collaboration",
+    "summary": "Built pilot geospatial panels and satellite-based indicators for a Bank of Korea collaboration on North Korean manufacturing activity. Evaluated measurement models and checked sensor coverage and sample sensitivity.",
     "tags": [
       "economic measurement",
       "satellite data"
+    ]
+  },
+  {
+    "title": "Project MIRACLE: Subnational Economic Data for South Korea, 1960–1989",
+    "state": "Research Assistant to BooKang Seol | London School of Economics (LSE)",
+    "period": "LSE Department of International Development | Nov 2025–Present",
+    "summary": "Organised historical municipal statistical yearbooks and administrative-area records. Digitised and checked population, administrative-area, and rice-production tables against the original records.",
+    "url": "https://miracle.bookangseol.com/",
+    "linkLabel": "Project website",
+    "tags": [
+      "historical records",
+      "data validation"
     ]
   }
 ]
