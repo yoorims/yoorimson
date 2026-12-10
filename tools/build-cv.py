@@ -1,4 +1,4 @@
-"""Build the public CV from the approved December 8, 2026 review.
+"""Build the public CV from the approved December 10, 2026 review.
 
 Layout reference: https://sites.google.com/view/chaewon-kim/vitae
 Keep Education and Research Interests first, dates right-aligned, and project
@@ -79,13 +79,13 @@ def dated_row(item, date_style=DATE_STYLE, date_width=108):
 
 
 SKILLS = [
-    ('Econometric Methods', 'Fixed-effects panel regressions, triple-difference estimation (DDD), '
-     'event-study analysis, instrumental-variable estimation'),
-    ('Programming', 'Python'),
+    ('Econometric Methods', 'Fixed-effects panel regressions, difference-in-differences (DiD), '
+     'triple-difference estimation (DDD), event-study analysis, synthetic control method (SCM)'),
+    ('Programming', 'Python, Stata, R'),
     ('Machine Learning', 'XGBoost, feature construction, model evaluation'),
     ('Data', 'Satellite imagery and remote-sensing data, geospatial data, administrative and '
      'historical records, broadband performance data, crop reference datasets'),
-    ('Languages', 'Korean (Native) | English (Fluent)'),
+    ('Languages', 'Korean (Native) | English (Fluent) | Zulu (Basic) | Setswana (Basic)'),
 ]
 
 
@@ -132,7 +132,7 @@ sections = [
     ]),
     ('Research Interests', [
         [
-            Paragraph('Development economics, applied microeconomics, digital infrastructure, spatial inequality, economic measurement', STYLES['detail']),
+            Paragraph('Development Economics, African Development, Digital Infrastructure, Structural Transformation', STYLES['detail']),
         ],
     ]),
     ('Working Papers', [
@@ -143,7 +143,7 @@ sections = [
             Paragraph('Reduced low-speed disadvantage can coexist with widening absolute speed gaps.', BULLET_STYLE, bulletText='\u2022'),
         ],
     ]),
-    ('Research Experience', [
+    ('Research Assistant Experience', [
         [
             dated_row(Dated('<b>Research Assistant to Hyunjoo Yang</b> | <i>Sogang University</i>', 'Seoul, Korea', 'body'), LOCATION_STYLE, 72),
             dated_row(Dated('Sogang Spatial Economics &amp; AI Lab', 'Apr 2026 – Present', 'meta')),

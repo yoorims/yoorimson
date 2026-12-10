@@ -638,3 +638,63 @@ button:focus-visible {
     flex-direction: column;
   }
 }
+
+/* Home research interests and travel photographs. */
+.research-interests-line {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.research-interests-line strong { color: var(--ink); }
+
+.travel-gallery {
+  margin: 0;
+}
+
+.travel-gallery-label {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.travel-photo-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.travel-photo-row figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.travel-photo-row a {
+  display: block;
+  overflow: hidden;
+  background: #f1f0ed;
+}
+
+.travel-photo-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.travel-photo-row .travel-dunes { object-position: 50% 88%; }
+.travel-photo-row .travel-skydiving { object-position: 55% 50%; }
+
+@media (max-width: 640px) {
+  .travel-photo-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .travel-photo-row img { aspect-ratio: 4 / 3; }
+}
