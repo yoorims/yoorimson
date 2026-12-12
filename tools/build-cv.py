@@ -1,4 +1,4 @@
-"""Build the public CV from the approved December 10, 2026 review.
+"""Build the public CV from the approved December 12, 2026 education update.
 
 Layout reference: https://sites.google.com/view/chaewon-kim/vitae
 Keep Education and Research Interests first, dates right-aligned, and project
@@ -113,8 +113,9 @@ sections = [
             dated_row(Dated('Sogang University', 'Seoul, Korea'), LOCATION_STYLE),
             dated_row(Dated('M.A. in Economics (expected graduation: 2027)', 'Mar 2025 – Present', "meta")),
             Paragraph('Advisor: Hyunjoo Yang', STYLES['detail']),
-            Paragraph('Graduate Coursework: Microeconomics | Macroeconomics | Econometrics | Development Economics', STYLES['detail']),
-            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b> | Participating Graduate Student</link>', 'Sep 2026 – Feb 2027', 'detail')),
+            Paragraph('Relevant Coursework: Microeconomics, Macroeconomics, Econometrics, Mathematics for Economists, Introduction to Linear Algebra, Introduction to Statistics, Development Economics with AI and Unstructured Data, Economic Data Processing using AI and Big Data', STYLES['detail']),
+            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b></link>', 'Sep 2026 – Feb 2027', 'detail')),
+            Paragraph('Participating Graduate Student in a government-funded graduate research and education programme', STYLES['detail']),
         ],
         [
             dated_row(Dated('Hankuk University of Foreign Studies', 'Yongin, Korea'), LOCATION_STYLE),
@@ -180,15 +181,15 @@ sections = [
 story = []
 for label, entries in sections:
     if story:
-        story.append(Spacer(1, 5))
+        story.append(Spacer(1, 3))
     story.append(Paragraph(small_caps(label), SECTION_STYLE))
     rule = HRFlowable(width='100%', thickness=.45, color=colors.black,
-                      spaceBefore=0, spaceAfter=3)
+                      spaceBefore=0, spaceAfter=2)
     rule.keepWithNext = True
     story.append(rule)
     for i, entry in enumerate(entries):
         if i:
-            story.append(Spacer(1, 5))
+            story.append(Spacer(1, 3))
         row = Table([[entry]], colWidths=[ROW_WIDTH], hAlign='RIGHT')
         row.setStyle(PADDING)
         story.append(row)
@@ -227,7 +228,7 @@ OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 doc = BaseDocTemplate(str(OUTPUT), pagesize=A4,
                       title='Yoorim Son - Curriculum Vitae', author='Yoorim Son',
                       subject='Education, research experience, presentations, skills, and languages')
-first_frame = Frame(LEFT, BOTTOM, WIDTH-LEFT-RIGHT, HEIGHT-82-BOTTOM,
+first_frame = Frame(LEFT, BOTTOM, WIDTH-LEFT-RIGHT, HEIGHT-74-BOTTOM,
                     leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 later_frame = Frame(LEFT, BOTTOM, WIDTH-LEFT-RIGHT, HEIGHT-36-BOTTOM,
                     leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
