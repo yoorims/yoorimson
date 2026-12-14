@@ -1,4 +1,4 @@
-"""Build the public CV from the approved December 12, 2026 education update.
+"""Build the public CV with a separate Funding section for BK21 FOUR.
 
 Layout reference: https://sites.google.com/view/chaewon-kim/vitae
 Keep Education and Research Interests first, dates right-aligned, and project
@@ -39,7 +39,7 @@ BODY_STYLE = ParagraphStyle('Body', fontName='CVRoman', fontSize=10.5, leading=1
 TITLE_STYLE = ParagraphStyle('Title', parent=BODY_STYLE, fontName='CVBold')
 META_STYLE = ParagraphStyle('Meta', parent=BODY_STYLE, fontName='CVItalic',
                            fontSize=10.5, leading=13)
-DETAIL_STYLE = ParagraphStyle('Detail', parent=BODY_STYLE, fontSize=10, leading=12.3)
+DETAIL_STYLE = ParagraphStyle('Detail', parent=BODY_STYLE, fontSize=10, leading=12.0)
 DATE_STYLE = ParagraphStyle('Date', parent=BODY_STYLE, alignment=TA_RIGHT,
                            fontSize=10, leading=13)
 LOCATION_STYLE = ParagraphStyle('Location', parent=BODY_STYLE, alignment=TA_RIGHT,
@@ -47,7 +47,7 @@ LOCATION_STYLE = ParagraphStyle('Location', parent=BODY_STYLE, alignment=TA_RIGH
 PROJECT_STYLE = ParagraphStyle('Project', parent=BODY_STYLE, fontName='CVItalic',
                               leftIndent=6)
 CONTRIBUTION_STYLE = ParagraphStyle('Contribution', parent=BODY_STYLE, fontSize=10,
-                                   leading=12.3, leftIndent=17, firstLineIndent=-7)
+                                   leading=12.0, leftIndent=17, firstLineIndent=-7)
 SECTION_STYLE = ParagraphStyle('Section', parent=BODY_STYLE, fontSize=12,
                               leading=15, keepWithNext=True)
 BULLET_STYLE = ParagraphStyle('Bullet', parent=DETAIL_STYLE, leftIndent=10,
@@ -95,7 +95,7 @@ def skills_table():
     table = Table(rows, colWidths=[117, ROW_WIDTH-117])
     table.setStyle(PADDING)
     table.setStyle(TableStyle([('RIGHTPADDING', (0, 0), (0, -1), 10),
-                               ('BOTTOMPADDING', (0, 0), (-1, -1), 1)]))
+                               ('BOTTOMPADDING', (0, 0), (-1, -1), .6)]))
     return table
 
 
@@ -111,11 +111,8 @@ sections = [
     ('Education', [
         [
             dated_row(Dated('Sogang University', 'Seoul, Korea'), LOCATION_STYLE),
-            dated_row(Dated('M.A. in Economics (expected graduation: 2027)', 'Mar 2025 – Present', "meta")),
-            Paragraph('Advisor: Hyunjoo Yang', STYLES['detail']),
-            Paragraph('Relevant Coursework: Microeconomics, Macroeconomics, Econometrics, Mathematics for Economists, Introduction to Linear Algebra, Introduction to Statistics, Development Economics with AI and Unstructured Data, Economic Data Processing using AI and Big Data', STYLES['detail']),
-            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b></link>', 'Sep 2026 – Feb 2027', 'detail')),
-            Paragraph('Participating Graduate Student in a government-funded graduate research and education programme', STYLES['detail']),
+            dated_row(Dated('M.A. in Economics (expected graduation: 2027) | Advisor: Hyunjoo Yang', 'Mar 2025 – Present', "meta")),
+            Paragraph('Relevant Coursework: Microeconomics, Macroeconomics, Econometrics,<br/>Mathematics for Economists, Introduction to Linear Algebra, Introduction to Statistics,<br/>Development Economics with AI and Unstructured Data, Economic Data Processing using AI and Big Data', STYLES['detail']),
         ],
         [
             dated_row(Dated('Hankuk University of Foreign Studies', 'Yongin, Korea'), LOCATION_STYLE),
@@ -170,6 +167,12 @@ sections = [
             dated_row(Dated('Halla Convention Center', 'Jun 22–23, 2026', 'meta')),
             Paragraph('<i>The Economic Impact of Submarine Cable Arrival on Local Economic Activity: Evidence from South Africa</i>', BULLET_STYLE, bulletText='\u2022'),
             Paragraph('Presenter: Yoorim Son | Co-author: Hyunjoo Yang', BULLET_STYLE, bulletText='\u2022'),
+        ],
+    ]),
+    ('Funding', [
+        [
+            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b></link> | <i>Sogang University</i>', 'Sep 2026 – Feb 2027', 'body')),
+            Paragraph('Participating Graduate Student in a government-funded research and education programme', STYLES['detail']),
         ],
     ]),
     ('Skills', [
