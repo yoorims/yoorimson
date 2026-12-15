@@ -1,4 +1,7 @@
-"""Build the two-page academic CV for the public site.
+"""Build the two-page Palladio version of the academic CV.
+
+The published Times New Roman version is exported from Word. Running this
+script replaces the site PDF with the Palladio version.
 
 Layout reference: https://sites.google.com/view/chaewon-kim/vitae
 Keep Education and Research Interests first, dates right-aligned, and project
@@ -82,7 +85,6 @@ def activity(name, role, dates, description):
     return [
         dated_row(Dated(escape(name), 'Seoul, Korea'), LOCATION_STYLE, 75),
         dated_row(Dated(escape(role), dates, 'meta')),
-        Spacer(1, 3),
         Paragraph(escape(description), DETAIL_STYLE),
     ]
 
@@ -141,6 +143,12 @@ sections = [
             Paragraph('Development Economics, African Development, Digital Infrastructure, Structural Transformation', STYLES['detail']),
         ],
     ]),
+    ('Funding', [
+        [
+            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b></link> | <i>Sogang University</i>', 'Sep 2026 – Feb 2027', 'body')),
+            Paragraph('Participating Graduate Student in a government-funded research and education programme', STYLES['detail']),
+        ],
+    ]),
     ('Working Papers', [
         [
             Paragraph('<b>Mobile Broadband Upgrading and Spatial Inequality in South Africa</b> | <i>Advisor: Hyunjoo Yang</i>', BODY_STYLE),
@@ -173,12 +181,6 @@ sections = [
             dated_row(Dated('2026 Korean Economic Review (KER) International Conference', 'Jun 22–23, 2026')),
             Paragraph('<i>The Economic Impact of Submarine Cable Arrival on Local Economic Activity: Evidence from South Africa</i>', BULLET_STYLE, bulletText='\u2022'),
             Paragraph('Presenter: Yoorim Son | Co-author: Hyunjoo Yang | Halla Convention Center, Jeju, Korea', BULLET_STYLE, bulletText='\u2022'),
-        ],
-    ]),
-    ('Funding', [
-        [
-            dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b></link> | <i>Sogang University</i>', 'Sep 2026 – Feb 2027', 'body')),
-            Paragraph('Participating Graduate Student in a government-funded research and education programme', STYLES['detail']),
         ],
     ]),
     ('Additional Experience & Leadership', [
@@ -225,7 +227,7 @@ sections = [
 
 story = []
 for label, entries in sections:
-    if label == 'Funding':
+    if label == 'Conference Presentations':
         story.append(PageBreak())
     elif story:
         story.append(Spacer(1, 12))
@@ -236,8 +238,7 @@ for label, entries in sections:
     story.append(rule)
     for i, entry in enumerate(entries):
         if i:
-            gap = 16 if label == 'Additional Experience & Leadership' else 7
-            story.append(Spacer(1, gap))
+            story.append(Spacer(1, 8))
         row = Table([[entry]], colWidths=[ROW_WIDTH], hAlign='RIGHT')
         row.setStyle(PADDING)
         story.append(row)
