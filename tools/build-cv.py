@@ -1,4 +1,4 @@
-"""Build the public CV with a separate Funding section for BK21 FOUR.
+"""Build the two-page academic CV for the public site.
 
 Layout reference: https://sites.google.com/view/chaewon-kim/vitae
 Keep Education and Research Interests first, dates right-aligned, and project
@@ -15,7 +15,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.platypus import (
-    BaseDocTemplate, Frame, HRFlowable, NextPageTemplate,
+    BaseDocTemplate, Frame, HRFlowable, NextPageTemplate, PageBreak,
     PageTemplate, Paragraph, Spacer, Table, TableStyle,
 )
 
@@ -35,21 +35,21 @@ WIDTH, HEIGHT = A4
 LEFT, RIGHT, BOTTOM = 36, 36, 36
 INDENT = 10.8
 ROW_WIDTH = WIDTH - LEFT - RIGHT - INDENT
-BODY_STYLE = ParagraphStyle('Body', fontName='CVRoman', fontSize=10.5, leading=13)
+BODY_STYLE = ParagraphStyle('Body', fontName='CVRoman', fontSize=10.5, leading=14)
 TITLE_STYLE = ParagraphStyle('Title', parent=BODY_STYLE, fontName='CVBold')
 META_STYLE = ParagraphStyle('Meta', parent=BODY_STYLE, fontName='CVItalic',
-                           fontSize=10.5, leading=13)
-DETAIL_STYLE = ParagraphStyle('Detail', parent=BODY_STYLE, fontSize=10, leading=12.0)
+                           fontSize=10.5, leading=14)
+DETAIL_STYLE = ParagraphStyle('Detail', parent=BODY_STYLE, fontSize=10, leading=13.5)
 DATE_STYLE = ParagraphStyle('Date', parent=BODY_STYLE, alignment=TA_RIGHT,
-                           fontSize=10, leading=13)
+                           fontSize=10, leading=14)
 LOCATION_STYLE = ParagraphStyle('Location', parent=BODY_STYLE, alignment=TA_RIGHT,
                                fontSize=10.5)
 PROJECT_STYLE = ParagraphStyle('Project', parent=BODY_STYLE, fontName='CVItalic',
                               leftIndent=6)
 CONTRIBUTION_STYLE = ParagraphStyle('Contribution', parent=BODY_STYLE, fontSize=10,
-                                   leading=12.0, leftIndent=17, firstLineIndent=-7)
+                                   leading=13.5, leftIndent=17, firstLineIndent=-7)
 SECTION_STYLE = ParagraphStyle('Section', parent=BODY_STYLE, fontSize=12,
-                              leading=15, keepWithNext=True)
+                              leading=16, keepWithNext=True)
 BULLET_STYLE = ParagraphStyle('Bullet', parent=DETAIL_STYLE, leftIndent=10,
                               bulletIndent=0, bulletFontName='CVRoman', bulletFontSize=9)
 PROJECT_BULLET_STYLE = ParagraphStyle('ProjectBullet', parent=PROJECT_STYLE, leftIndent=10,
@@ -78,6 +78,15 @@ def dated_row(item, date_style=DATE_STYLE, date_width=108):
     return table
 
 
+def activity(name, role, dates, description):
+    return [
+        dated_row(Dated(escape(name), 'Seoul, Korea'), LOCATION_STYLE, 75),
+        dated_row(Dated(escape(role), dates, 'meta')),
+        Spacer(1, 3),
+        Paragraph(escape(description), DETAIL_STYLE),
+    ]
+
+
 SKILLS = [
     ('Econometric Methods', 'Fixed-effects panel regressions, difference-in-differences (DiD), '
      'triple-difference estimation (DDD), event-study analysis, synthetic control method (SCM)'),
@@ -95,7 +104,7 @@ def skills_table():
     table = Table(rows, colWidths=[117, ROW_WIDTH-117])
     table.setStyle(PADDING)
     table.setStyle(TableStyle([('RIGHTPADDING', (0, 0), (0, -1), 10),
-                               ('BOTTOMPADDING', (0, 0), (-1, -1), .6)]))
+                               ('BOTTOMPADDING', (0, 0), (-1, -1), 2.5)]))
     return table
 
 
@@ -116,8 +125,7 @@ sections = [
         ],
         [
             dated_row(Dated('Hankuk University of Foreign Studies', 'Yongin, Korea'), LOCATION_STYLE),
-            dated_row(Dated('B.A. in South African Languages and Cultures', 'Mar 2017 – Feb 2021', "meta")),
-            Paragraph('Minor in Political Science and Diplomacy', STYLES['detail']),
+            dated_row(Dated('B.A. in South African Languages and Cultures | Minor in Political Science and Diplomacy', 'Mar 2017 – Feb 2021', 'meta')),
         ],
         [
             dated_row(Dated('Jangan College', 'Hwaseong, Korea'), LOCATION_STYLE),
@@ -135,8 +143,7 @@ sections = [
     ]),
     ('Working Papers', [
         [
-            dated_row(Dated('Mobile Broadband Upgrading and Spatial Inequality in South Africa', '', 'title')),
-            Paragraph('Advisor: Hyunjoo Yang', STYLES['meta']),
+            Paragraph('<b>Mobile Broadband Upgrading and Spatial Inequality in South Africa</b> | <i>Advisor: Hyunjoo Yang</i>', BODY_STYLE),
             Paragraph("Compares municipal broadband upgrading by initial quality, baseline poverty, and regulatory priority using quarterly Ookla data from South Africa's 2021–2024 spectrum transition.", BULLET_STYLE, bulletText='\u2022'),
             Paragraph('Reduced low-speed disadvantage can coexist with widening absolute speed gaps.', BULLET_STYLE, bulletText='\u2022'),
         ],
@@ -149,7 +156,7 @@ sections = [
             Paragraph('- Prepared maize and rice reference data, geospatial panels, and rice sampling frames.', STYLES['contribution']),
             Paragraph('- Built features and evaluated XGBoost models for rice-area prediction in an Indonesian pilot.', STYLES['contribution']),
             Paragraph('North Korean Industrial Production and Economic Activity', PROJECT_BULLET_STYLE, bulletText='\u2022'),
-            Paragraph('- Built pilot geospatial panels and satellite-based indicators for a Bank of Korea collaboration on North Korean manufacturing activity.', STYLES['contribution']),
+            Paragraph('- Built pilot geospatial panels and satellite indicators for a Bank of Korea study of North Korean manufacturing.', STYLES['contribution']),
             Paragraph('- Evaluated measurement models and checked sensor coverage and sample sensitivity.', STYLES['contribution']),
         ],
         [
@@ -163,10 +170,9 @@ sections = [
     ]),
     ('Conference Presentations', [
         [
-            dated_row(Dated('2026 Korean Economic Review (KER) International Conference', 'Jeju, Korea', 'title'), LOCATION_STYLE, 72),
-            dated_row(Dated('Halla Convention Center', 'Jun 22–23, 2026', 'meta')),
+            dated_row(Dated('2026 Korean Economic Review (KER) International Conference', 'Jun 22–23, 2026')),
             Paragraph('<i>The Economic Impact of Submarine Cable Arrival on Local Economic Activity: Evidence from South Africa</i>', BULLET_STYLE, bulletText='\u2022'),
-            Paragraph('Presenter: Yoorim Son | Co-author: Hyunjoo Yang', BULLET_STYLE, bulletText='\u2022'),
+            Paragraph('Presenter: Yoorim Son | Co-author: Hyunjoo Yang | Halla Convention Center, Jeju, Korea', BULLET_STYLE, bulletText='\u2022'),
         ],
     ]),
     ('Funding', [
@@ -174,6 +180,42 @@ sections = [
             dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b></link> | <i>Sogang University</i>', 'Sep 2026 – Feb 2027', 'body')),
             Paragraph('Participating Graduate Student in a government-funded research and education programme', STYLES['detail']),
         ],
+    ]),
+    ('Additional Experience & Leadership', [
+        activity(
+            'MultiCampus',
+            'Data Analyst Bootcamp (Python) | Government-funded K-Digital Training', 'Feb–Jul 2024',
+            'Used Python to collect, manage and visualise data. Studied machine learning and deep '
+            'learning and worked with a team to analyse unstructured data.',
+        ),
+        activity(
+            'Economic Development Cooperation Fund (EDCF) Camp',
+            'Tanzania Project Team', 'Aug 21–24, 2018',
+            'Attended lectures on international development cooperation and contributed to a team '
+            'project on the Country Partnership Strategy (CPS) for Tanzania.',
+        ),
+        activity(
+            'Friends in Korea',
+            'Intern', 'Feb 2016 – Feb 2017',
+            'Supported a language exchange programme in Seoul during a year-long internship.',
+        ),
+        activity(
+            'Africa Insight',
+            'African Regional Specialist Introductory Course', 'Jun–Jul 2016',
+            'Studied African history, politics and anthropology, with sessions on trade, education, '
+            'public health, refugee affairs and international development cooperation.',
+        ),
+        activity(
+            'NGO CAMP Supporters',
+            'Campaigns and Social Media | Team Excellence Award', 'Apr–Aug 2016',
+            'Organised outreach campaigns for CAMP, coordinated team activities and created social media content.',
+        ),
+        activity(
+            'Incheon Asian Games Supporters',
+            'Assistant Team Leader | Excellence Award', 'Mar–Nov 2014',
+            'Helped lead a team that promoted the Games through social media campaigns and on-site '
+            'events.',
+        ),
     ]),
     ('Skills', [
         [skills_table()],
@@ -183,16 +225,19 @@ sections = [
 
 story = []
 for label, entries in sections:
-    if story:
-        story.append(Spacer(1, 3))
+    if label == 'Funding':
+        story.append(PageBreak())
+    elif story:
+        story.append(Spacer(1, 12))
     story.append(Paragraph(small_caps(label), SECTION_STYLE))
     rule = HRFlowable(width='100%', thickness=.45, color=colors.black,
-                      spaceBefore=0, spaceAfter=2)
+                      spaceBefore=0, spaceAfter=5)
     rule.keepWithNext = True
     story.append(rule)
     for i, entry in enumerate(entries):
         if i:
-            story.append(Spacer(1, 3))
+            gap = 16 if label == 'Additional Experience & Leadership' else 7
+            story.append(Spacer(1, gap))
         row = Table([[entry]], colWidths=[ROW_WIDTH], hAlign='RIGHT')
         row.setStyle(PADDING)
         story.append(row)
@@ -201,14 +246,14 @@ for label, entries in sections:
 def header(canvas, doc):
     canvas.saveState()
     canvas.setFont('CVBold', 18)
-    canvas.drawCentredString(WIDTH/2, HEIGHT-28, 'YOORIM SON')
+    canvas.drawCentredString(WIDTH/2, HEIGHT-35, 'YOORIM SON')
     canvas.setFont('CVRoman', 10.5)
     for i, text in enumerate(['Sogang University', 'M.A. Student in Economics | Seoul, Korea']):
-        canvas.drawString(LEFT, HEIGHT-49-12.5*i, text)
+        canvas.drawString(LEFT, HEIGHT-56-13.5*i, text)
     contacts = [('yoorim0917@gmail.com', 'mailto:yoorim0917@gmail.com'),
                 ('yoorims.github.io/yoorimson', 'https://yoorims.github.io/yoorimson/index.html')]
     for i, (text, url) in enumerate(contacts):
-        y = HEIGHT-49-12.5*i
+        y = HEIGHT-56-13.5*i
         width = pdfmetrics.stringWidth(text, 'CVRoman', 10.5)
         canvas.setFillColor(colors.HexColor('#003b70'))
         canvas.drawRightString(WIDTH-RIGHT, y, text)
@@ -216,6 +261,16 @@ def header(canvas, doc):
         canvas.setLineWidth(.35)
         canvas.line(WIDTH-RIGHT-width, y-2, WIDTH-RIGHT, y-2)
         canvas.linkURL(url, (WIDTH-RIGHT-width, y-2, WIDTH-RIGHT, y+10), relative=0)
+    canvas.restoreState()
+    footer(canvas, doc)
+
+
+def continuation(canvas, doc):
+    canvas.saveState()
+    canvas.setFont('CVBold', 11)
+    canvas.drawString(LEFT, HEIGHT-35, 'Yoorim Son')
+    canvas.setFont('CVItalic', 10.5)
+    canvas.drawRightString(WIDTH-RIGHT, HEIGHT-35, 'Curriculum Vitae')
     canvas.restoreState()
     footer(canvas, doc)
 
@@ -230,12 +285,12 @@ def footer(canvas, doc):
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 doc = BaseDocTemplate(str(OUTPUT), pagesize=A4,
                       title='Yoorim Son - Curriculum Vitae', author='Yoorim Son',
-                      subject='Education, research experience, presentations, skills, and languages')
-first_frame = Frame(LEFT, BOTTOM, WIDTH-LEFT-RIGHT, HEIGHT-74-BOTTOM,
+                      subject='Education, research, presentations, funding, leadership, and skills')
+first_frame = Frame(LEFT, BOTTOM, WIDTH-LEFT-RIGHT, HEIGHT-90-BOTTOM,
                     leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-later_frame = Frame(LEFT, BOTTOM, WIDTH-LEFT-RIGHT, HEIGHT-36-BOTTOM,
+later_frame = Frame(LEFT, BOTTOM, WIDTH-LEFT-RIGHT, HEIGHT-56-BOTTOM,
                     leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
 doc.addPageTemplates([PageTemplate(id='First', frames=first_frame, onPage=header),
-                      PageTemplate(id='Later', frames=later_frame, onPage=footer)])
+                      PageTemplate(id='Later', frames=later_frame, onPage=continuation)])
 doc.build([NextPageTemplate('Later'), *story])
 print(OUTPUT)
