@@ -160,9 +160,9 @@ sections = [
         [
             dated_row(Dated('<b>Research Assistant to Hyunjoo Yang</b> | <i>Sogang University</i>', 'Seoul, Korea', 'body'), LOCATION_STYLE, 72),
             dated_row(Dated('Sogang Spatial Economics &amp; AI Lab', 'Apr 2026 – Present', 'meta')),
-            Paragraph('Satellite-Based Crop Mapping and Area Prediction', PROJECT_BULLET_STYLE, bulletText='\u2022'),
+            Paragraph('Satellite-Based Crop Mapping and Yield Prediction', PROJECT_BULLET_STYLE, bulletText='\u2022'),
             Paragraph('- Prepared maize and rice reference data, geospatial panels, and rice sampling frames.', STYLES['contribution']),
-            Paragraph('- Built features and evaluated XGBoost models for rice-area prediction in an Indonesian pilot.', STYLES['contribution']),
+            Paragraph('- Built features and evaluated XGBoost models to predict rice cultivation area in an Indonesian pilot.', STYLES['contribution']),
             Paragraph('North Korean Industrial Production and Economic Activity', PROJECT_BULLET_STYLE, bulletText='\u2022'),
             Paragraph('- Built pilot geospatial panels and satellite indicators for a Bank of Korea study of North Korean manufacturing.', STYLES['contribution']),
             Paragraph('- Evaluated measurement models and checked sensor coverage and sample sensitivity.', STYLES['contribution']),

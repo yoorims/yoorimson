@@ -13,10 +13,10 @@ const fallbackData = {
   },
   "projects": [
     {
-      "title": "Satellite-Based Crop Mapping and Area Prediction",
+      "title": "Satellite-Based Crop Mapping and Yield Prediction",
       "state": "Research Assistant to Hyunjoo Yang | Sogang University",
       "period": "Sogang Spatial Economics & AI Lab | Apr 2026–Present",
-      "summary": "Prepared maize and rice reference data, geospatial panels, and rice sampling frames. Built features and evaluated XGBoost models for rice-area prediction in an Indonesian pilot.",
+      "summary": "Prepared maize and rice reference data, geospatial panels, and rice sampling frames. Built features and evaluated XGBoost models to predict rice cultivation area in an Indonesian pilot.",
       "url": "https://hy263.github.io/projects/",
       "linkLabel": "Lab website",
       "tags": [
