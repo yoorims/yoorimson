@@ -146,7 +146,7 @@ sections = [
     ('Funding', [
         [
             dated_row(Dated('<link href="https://bk21econ.sogang.ac.kr/bk21econ/D_3822_23620.html" color="black"><b>BK21 FOUR (Brain Korea 21)</b></link> | <i>Sogang University</i>', 'Sep 2026 – Feb 2027', 'body')),
-            Paragraph('Participating Graduate Student in a government-funded research and education programme', STYLES['detail']),
+            Paragraph('Participating Graduate Student in a government-funded research and education program', STYLES['detail']),
         ],
     ]),
     ('Working Papers', [
@@ -172,8 +172,8 @@ sections = [
             dated_row(Dated('LSE Department of International Development', 'Nov 2025 – Present', 'meta')),
             Paragraph('Project MIRACLE: Subnational Economic Data for South Korea, 1960–1989', PROJECT_BULLET_STYLE, bulletText='\u2022'),
             Paragraph('- Project Leads: BooKang Seol, Changkeun Lee, Hyunjoo Yang', STYLES['contribution']),
-            Paragraph('- Organised historical municipal statistical yearbooks and administrative-area records.', STYLES['contribution']),
-            Paragraph('- Digitised and checked population, administrative-area, and rice-production tables against the original records.', STYLES['contribution']),
+            Paragraph('- Organized historical municipal statistical yearbooks and administrative-area records.', STYLES['contribution']),
+            Paragraph('- Digitized and checked population, administrative-area, and rice-production tables against the original records.', STYLES['contribution']),
         ],
     ]),
     ('Conference Presentations', [
@@ -187,8 +187,8 @@ sections = [
         activity(
             'MultiCampus',
             'Data Analyst Bootcamp (Python) | Government-funded K-Digital Training', 'Feb–Jul 2024',
-            'Used Python to collect, manage and visualise data. Studied machine learning and deep '
-            'learning and worked with a team to analyse unstructured data.',
+            'Used Python to collect, manage and visualize data. Studied machine learning and deep '
+            'learning and worked with a team to analyze unstructured data.',
         ),
         activity(
             'Economic Development Cooperation Fund (EDCF) Camp',
@@ -199,7 +199,7 @@ sections = [
         activity(
             'Friends in Korea',
             'Intern', 'Feb 2016 – Feb 2017',
-            'Supported a language exchange programme in Seoul during a year-long internship.',
+            'Supported a language exchange program in Seoul during a year-long internship.',
         ),
         activity(
             'Africa Insight',
@@ -210,7 +210,7 @@ sections = [
         activity(
             'NGO CAMP Supporters',
             'Campaigns and Social Media | Team Excellence Award', 'Apr–Aug 2016',
-            'Organised outreach campaigns for CAMP, coordinated team activities and created social media content.',
+            'Organized outreach campaigns for CAMP, coordinated team activities and created social media content.',
         ),
         activity(
             'Incheon Asian Games Supporters',

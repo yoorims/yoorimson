@@ -39,7 +39,7 @@ const fallbackData = {
       "title": "Project MIRACLE: Subnational Economic Data for South Korea, 1960–1989",
       "state": "Research Assistant to BooKang Seol | London School of Economics (LSE)",
       "period": "LSE Department of International Development | Nov 2025–Present",
-      "summary": "Organised historical municipal statistical yearbooks and administrative-area records. Digitised and checked population, administrative-area, and rice-production tables against the original records.",
+      "summary": "Organized historical municipal statistical yearbooks and administrative-area records. Digitized and checked population, administrative-area, and rice-production tables against the original records.",
       "url": "https://miracle.bookangseol.com/",
       "linkLabel": "Project website",
       "tags": [
